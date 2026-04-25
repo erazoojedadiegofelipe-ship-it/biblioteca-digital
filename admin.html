@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Administrador - Biblioteca</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f7;
+}
+
+/* HEADER */
+header {
+    background: #0f2a44;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* NAV */
+nav {
+    background: linear-gradient(90deg, #0f2a44, #1abc9c);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    padding: 15px 20px;
+    display: block;
+    text-decoration: none;
+}
+
+/* LOGIN */
+.login, .panel {
+    max-width: 400px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+/* BOTONES */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1abc9c;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #0f2a44;
+}
+
+/* PANEL */
+.panel {
+    display: none;
+}
+
+.lista {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.item {
+    background: #ecf0f1;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 Panel Administrador</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="libros.html">Libros</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="user" placeholder="Usuario">
+    <input type="password" id="pass" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+    <h2>Subir Libro PDF</h2>
+
+    <input type="text" id="nombreLibro" placeholder="Nombre del libro">
+    <input type="file" id="archivo" accept=".pdf">
+
+    <button onclick="subir()">Subir Libro</button>
+
+    <div class="lista" id="listaLibros">
+        <h3>Libros Subidos</h3>
+    </div>
+</div>
+
+<script>
+
+// LOGIN
+function login() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if (user === "admin" && pass === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        cargarLibros();
+    } else {
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+
+// SUBIR LIBRO
+function subir() {
+    let nombre = document.getElementById("nombreLibro").value;
+    let archivo = document.getElementById("archivo").files[0];
+
+    if (!nombre || !archivo) {
+        alert("Completa todos los campos");
+        return;
+    }
+
+    if (archivo.type !== "application/pdf") {
+        alert("Solo se permiten archivos PDF");
+        return;
+    }
+
+    let libros = JSON.parse(localStorage.getItem("libros")) || [];
+
+    libros.push(nombre);
+
+    localStorage.setItem("libros", JSON.stringify(libros));
+
+    alert("Libro subido correctamente");
+
+    cargarLibros();
+}
+
+// MOSTRAR LIBROS
+function cargarLibros() {
+    let lista = document.getElementById("listaLibros");
+    let libros = JSON.parse(localStorage.getItem("libros")) || [];
+
+    lista.innerHTML = "<h3>Libros Subidos</h3>";
+
+    libros.forEach(libro => {
+        lista.innerHTML += `<div class="item">${libro}</div>`;
+    });
+}
+
+</script>
+
+</body>
+</html>

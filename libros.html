@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Libros - Biblioteca Digital</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f7;
+}
+
+/* HEADER */
+header {
+    background: #0f2a44;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* NAV */
+nav {
+    background: linear-gradient(90deg, #0f2a44, #1abc9c);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: white;
+    padding: 15px 20px;
+    display: block;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* BANNER */
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+.banner-texto {
+    width: 40%;
+}
+
+.banner-texto h2 {
+    font-size: 42px;
+    color: #0f2a44;
+}
+
+.banner-texto p {
+    font-size: 18px;
+    color: #333;
+}
+
+/* IMÁGENES */
+.banner-imgs {
+    width: 55%;
+    display: flex;
+    gap: 10px;
+}
+
+.banner-imgs img {
+    width: 33%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.banner-imgs img:hover {
+    transform: scale(1.05);
+}
+
+/* ACCIONES */
+.acciones {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.acciones h2 {
+    color: #0f2a44;
+}
+
+/* BOTONES */
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    background: #1abc9c;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* BOTÓN PRINCIPAL (SUBIR) */
+.principal {
+    background: #27ae60;
+}
+
+.principal:hover {
+    background: #1e8449;
+}
+
+/* BOTÓN ELIMINAR */
+.eliminar {
+    background: #e74c3c;
+}
+
+.eliminar:hover {
+    background: #c0392b;
+}
+
+.btn:hover {
+    background: #0f2a44;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+footer {
+    background: #0f2a44;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Biblioteca Digital</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estudiantes.html">Estudiantes</a></li>
+        <li><a href="docentes.html">Docentes</a></li>
+        <li><a href="libros.html">Libros</a></li>
+        <li><a href="contactos.html">Contacto</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+
+    <div class="banner-texto">
+        <h2>Biblioteca de Libros</h2>
+        <p>
+            Consulta y accede a libros en formato PDF disponibles en la biblioteca digital.
+        </p>
+        <p>
+            El administrador puede subir nuevos documentos y gestionar permisos de lectura.
+        </p>
+    </div>
+
+    <div class="banner-imgs">
+        <img src="imagenes/libro1.jpg">
+        <img src="imagenes/libro2.jpg">
+        <img src="imagenes/libro3.jpg">
+    </div>
+
+</section>
+
+<!-- BOTONES -->
+<section class="acciones">
+    <h2>Gestión de Libros</h2>
+
+    <div class="botones">
+        <a href="subir_libro.html" class="btn principal">📤 Subir Libro PDF</a>
+        <a href="buscar_libro.html" class="btn">🔍 Buscar Libro</a>
+        <a href="actualizar_libro.html" class="btn">✏️ Actualizar Información</a>
+        <a href="eliminar_libro.html" class="btn eliminar">🗑 Eliminar Libro</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Biblioteca Digital</p>
+</footer>
+
+</body>
+</html>

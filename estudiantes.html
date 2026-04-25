@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Estudiantes - Biblioteca Digital</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Biblioteca Digital</h1>
+    <p>Gestión de estudiantes</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estudiantes.html" class="activo">Estudiantes</a></li>
+        <li><a href="docentes.html">Docentes</a></li>
+        <li><a href="libros.html">Libros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<section class="banner">
+
+    <div class="banner-texto">
+        <h2>Sección de Estudiantes</h2>
+        <p>
+            En esta sección los estudiantes podrán registrarse, consultar su información,
+            actualizar sus datos y acceder a los recursos digitales autorizados.
+        </p>
+        <p>
+            El sistema permite organizar la información estudiantil de forma rápida,
+            segura y sencilla.
+        </p>
+    </div>
+
+    <div class="banner-imgs">
+        <img src="imagenes/estudiantes1.jpg" alt="Estudiantes 1">
+        <img src="imagenes/estudiantes2.avif" alt="Estudiantes 2">
+        <img src="imagenes/estudiantes3.jpg" alt="Estudiantes 3">
+    </div>
+
+</section>
+
+<section class="acciones">
+    <h2>Gestión de Estudiantes</h2>
+
+    <div class="botones">
+        <button onclick="mostrarFormulario()">Registrar Estudiante</button>
+        <button onclick="buscarEstudiante()">Buscar Estudiante</button>
+        <button onclick="actualizarEstudiante()">Actualizar Datos</button>
+        <button onclick="eliminarEstudiante()" class="eliminar">Eliminar Estudiante</button>
+    </div>
+
+    <div class="card" id="formularioEstudiante" style="display:none;">
+        <h3>Formulario del Estudiante</h3>
+
+        <input type="hidden" id="id_estudiante">
+
+        <input type="text" id="nombre" placeholder="Nombre completo">
+        <input type="text" id="documento" placeholder="Documento">
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <input type="text" id="programa" placeholder="Programa académico">
+        <input type="text" id="telefono" placeholder="Teléfono">
+
+        <button onclick="registrarEstudiante()">Guardar Estudiante</button>
+    </div>
+
+    <div class="card">
+        <h3>Buscar o eliminar estudiante</h3>
+        <input type="text" id="buscarDocumento" placeholder="Digite el documento del estudiante">
+    </div>
+
+    <div class="card">
+        <h3>Lista de Estudiantes</h3>
+        <div id="listaEstudiantes"></div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Biblioteca Digital Diego Felipe Erazo</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="estudiantes.js"></script>
+
+</body>
+</html>

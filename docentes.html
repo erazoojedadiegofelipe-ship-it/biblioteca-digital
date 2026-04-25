@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Docentes - Biblioteca Digital</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Biblioteca Digital</h1>
+    <p>Gestión de docentes</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="estudiantes.html">Estudiantes</a></li>
+        <li><a href="docentes.html" class="activo">Docentes</a></li>
+        <li><a href="libros.html">Libros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<section class="banner">
+    <div class="banner-texto">
+        <h2>Sección de Docentes</h2>
+        <p>
+            En esta sección los docentes podrán registrarse, consultar su información,
+            actualizar sus datos y acceder a los recursos académicos disponibles.
+        </p>
+        <p>
+            El sistema permite organizar la información docente de forma rápida,
+            segura y sencilla.
+        </p>
+    </div>
+
+    <div class="banner-imgs">
+        <img src="imagenes/docente1.jpg" alt="Docente 1">
+        <img src="imagenes/docente2.jpg" alt="Docente 2">
+        <img src="imagenes/docente3.jpg" alt="Docente 3">
+    </div>
+</section>
+
+<section class="acciones">
+    <h2>Gestión de Docentes</h2>
+
+    <div class="botones">
+        <button onclick="mostrarFormularioDocente()">Registrar Docente</button>
+        <button onclick="buscarDocente()">Buscar Docente</button>
+        <button onclick="actualizarDocente()">Actualizar Datos</button>
+        <button onclick="eliminarDocente()" class="eliminar">Eliminar Docente</button>
+    </div>
+
+    <div class="card" id="formularioDocente" style="display:none;">
+        <h3>Formulario del Docente</h3>
+
+        <input type="hidden" id="id_docente">
+
+        <input type="text" id="nombre_docente" placeholder="Nombre completo">
+        <input type="text" id="documento_docente" placeholder="Documento">
+        <input type="email" id="correo_docente" placeholder="Correo electrónico">
+        <input type="text" id="area_docente" placeholder="Área académica">
+        <input type="text" id="telefono_docente" placeholder="Teléfono">
+
+        <button onclick="registrarDocente()">Guardar Docente</button>
+    </div>
+
+    <div class="card">
+        <h3>Buscar o eliminar docente</h3>
+        <input type="text" id="buscarDocumentoDocente" placeholder="Digite el documento del docente">
+    </div>
+
+    <div class="card">
+        <h3>Lista de Docentes</h3>
+        <div id="listaDocentes"></div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Biblioteca Digital Diego Felipe Erazo</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="docentes.js"></script>
+
+</body>
+</html>
